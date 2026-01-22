@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language | Smart Contract Programming Language</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #000000;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #9333ea;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #9333ea;
+        }
+
+        .get-started-btn {
+            background: #9333ea;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .get-started-btn:hover {
+            background: #7e22ce;
+        }
+
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            background: #000000;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .language-name {
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.1;
+            position: relative;
+        }
+
+        .code-preview {
+            background: #0a0a0a;
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(147, 51, 234, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%) rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .code-line {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 0.3rem 0;
+            color: #888;
+        }
+
+        .code-keyword {
+            color: #ff6b9d;
+        }
+
+        .code-function {
+            color: #9333ea;
+        }
+
+        .code-string {
+            color: #c084fc;
+        }
+
+        .description-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .description-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .brand-icon {
+            width: 60px;
+            height: 60px;
+            background: #9333ea;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .description-text {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #ffffff;
+        }
+
+        .tabs-section {
+            margin: 4rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 3rem;
+            border: 1px solid #1a1a1a;
+            border-radius: 5px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-right: 1px solid #1a1a1a;
+        }
+
+        .tab:last-child {
+            border-right: none;
+        }
+
+        .tab.active {
+            background: #9333ea;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #1a1a1a;
+        }
+
+        .tab-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .content-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .content-image {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            height: 500px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            background: linear-gradient(90deg, #9333ea 0%, #1a1a1a 100%);
+            color: white;
+            padding: 4rem;
+            border-radius: 20px;
+            margin: 5rem 0;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .testimonial-visual {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #6b21a8 0%, #9333ea 100%);
+            border-radius: 10px;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: #c084fc;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-title {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .key-features-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .key-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .key-feature {
+            background: #0a0a0a;
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid #1a1a1a;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .key-feature:hover {
+            border-color: #9333ea;
+            transform: translateY(-5px);
+        }
+
+        .feature-indicator {
+            width: 40px;
+            height: 4px;
+            background: #9333ea;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .key-feature h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .key-feature p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .key-feature a {
+            color: #9333ea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .key-feature a:hover {
+            text-decoration: underline;
+        }
+
+        .builders-section {
+            background: #0a0a0a;
+            padding: 5rem 2rem;
+            margin: 5rem 0;
+        }
+
+        .builders-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .builder-card {
+            background: #000000;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 1px solid #1a1a1a;
+        }
+
+        .builder-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .builder-card .author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .builder-logo {
+            width: 50px;
+            height: 50px;
+            background: #9333ea;
+            border-radius: 10px;
+        }
+
+        .resources-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resource-link {
+            background: #0a0a0a;
+            padding: 2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #ffffff;
+            border: 1px solid #1a1a1a;
+            transition: border-color 0.3s, transform 0.3s;
+            display: block;
+        }
+
+        .resource-link:hover {
+            border-color: #9333ea;
+            transform: translateY(-5px);
+        }
+
+        .resource-link h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #0080ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #0066cc;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #0080ff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1a1a1a;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .language-name {
+                font-size: 4rem;
+            }
+
+            .tab-content,
+            .key-features,
+            .testimonial {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                Brand
+            </div>
+            <ul class="nav-links">
+                <li><a href="#platform">Platform</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#developers">Developers</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#" class="get-started-btn">Get started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="language-name">Code</div>
+            </div>
+            <div class="code-preview">
+                <div class="code-line"><span class="code-keyword">module</span> app::<span class="code-function">config</span> {</div>
+                <div class="code-line">  <span class="code-keyword">use</span> std::<span class="code-function">object</span>::{Self</div>
+                <div class="code-line">  <span class="code-keyword">use</span> std::<span class="code-function">context</span>::Context;</div>
+                <div class="code-line">  <span class="code-keyword">use</span> std::<span class="code-function">transfer</span>::...</div>
+                <div class="code-line">  <span class="code-keyword">use</span> std::{<span class="code-function">token</span>, <span class="code-function">NATIVE</span>}</div>
+                <div class="code-line">  <span class="code-keyword">has</span> key, store {</div>
+                <div class="code-line">    id: UID,</div>
+                <div class="code-line">    <span class="code-keyword">public struct</span> EncryptedData</div>
+                <div class="code-line">    <span class="code-keyword">has</span> key, store {</div>
+                <div class="code-line">      id: UID,</div>
+                <div class="code-line">      // <span class="code-keyword">encrypted</span>: <span class="code-string">vector&lt;u8&gt;</span></div>
+                <div class="code-line">      // <span class="code-keyword">encrypted</span>: <span class="code-string">payload</span></div>
+                <div class="code-line">      <span class="code-keyword">links</span> to <span class="code-function">Policy</span>::UID,</div>
+                <div class="code-line">      <span class="code-keyword">links</span> to <span class="code-function">AccessCap</span> id</div>
+                <div class="code-line">    }</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="description-section">
+        <div class="description-content">
+            <div class="brand-icon"></div>
+            <p class="description-text">A blockchain-agnostic language offering significant advancements in security and productivity. This language drastically reduces the learning curve and enables a developer experience of unprecedented ease.</p>
+        </div>
+
+        <div class="tabs-section">
+            <div class="tabs">
+                <button class="tab active">Why: Origins</button>
+                <button class="tab">Why: Innovation</button>
+                <button class="tab">Why: Empowerment</button>
+                <button class="tab">Why: Safety</button>
+            </div>
+
+            <div class="tab-content">
+                <div class="content-text">
+                    <h3>Why it was created</h3>
+                    <p>This language was originally developed for next-generation blockchain applications. It was designed to be a universal language targeting the unique qualities of smart contract programming. First-class abstractions for the concept of assets, transfers, and access control make for safer and more efficient programming.</p>
+                </div>
+                <div class="content-image">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="description-section">
+        <div class="tab-content">
+            <div class="content-image">
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);"></div>
+            </div>
+            <div class="content-text">
+                <h3>Evolution and Innovation</h3>
+                <p>The language has evolved significantly from its origins, offering "win-win abstractions" that simultaneously give programmers more expressive power while making the execution layer more efficient. The object data model improves security and enables scale.</p>
+                <p>Developers can use objects, a natural representation of building blocks, intuitively throughout the development stack. With unfettered flexibility to compose functions and create rich object hierarchies, this language allows for unparalleled creativity, experimentation, and developer experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="testimonial">
+        <div class="testimonial-visual"></div>
+        <div class="testimonial-content">
+            <div class="quote-icon">"</div>
+            <p>For smart contracts, you want a language that gives you the necessary abstractions around ownership and scarcity, just like in the physical world. You want those basic safety guarantees. We wanted to design this language around providing these primitives so programmers can write code safely and efficiently and not have to reinvent the wheel every time they want to write some code.</p>
+            <div class="testimonial-author">John Doe</div>
+            <div class="testimonial-title">Creator, Co-founder & Lead Architect</div>
+        </div>
+    </div>
+
+    <section class="key-features-section">
+        <div class="section-header">
+            <h2>Key features</h2>
+        </div>
+
+        <div class="key-features">
+            <div class="key-feature">
+                <div class="feature-indicator"></div>
+                <h4>Advanced Transaction Blocks</h4>
+                <p>Enable rich, but safe (no re-entrancy or dynamic dispatch) code composability. A single transaction can call up to 1024 separate functions, either homogeneously for mass batching or heterogeneously where typed objects serve as inputs to the next calls.</p>
+                <a href="#">Explore docs →</a> | <a href="#">Watch the video →</a>
+            </div>
+
+            <div class="key-feature">
+                <div class="feature-indicator"></div>
+                <h4>Object Data Model</h4>
+                <p>"Most things in life are objects," especially assets managed by real-world contracts. With the object data model, smart contracts mirror that reality. Object types, ownership, transfers, and display are native features.</p>
+                <a href="#">Explore docs →</a>
+            </div>
+
+            <div class="key-feature">
+                <div class="feature-indicator"></div>
+                <h4>Dynamic Fields</h4>
+                <p>Dynamic fields enable safe data composability. Add or remove object fields on the fly, link objects together, and organize data via intuitive object hierarchies.</p>
+                <a href="#">Explore docs →</a> | <a href="#">Watch the video →</a>
+            </div>
+
+            <div class="key-feature">
+                <div class="feature-indicator"></div>
+                <h4>Ironclad Security</h4>
+                <p>Five out of the top 10 vulnerabilities are not possible in this language and 3 are partially mitigated. Classic wallet drainer attacks that exploit contract-level permissions are also not possible as all assets are protected by the account's private key.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="builders-section">
+        <div class="builders-content">
+            <div class="section-header">
+                <h2>Developers love this language</h2>
+            </div>
+
+            <div class="builder-card">
+                <p>"Our platform demonstrates the value of advanced transaction capabilities. Operations execute atomically and dynamically. Transactions combine every required action and are built dynamically. This language provides type safety, aiding in the construction of safer dynamic functions. Without these features, our platform would be significantly more complex and harder to build safely."</p>
+                <div class="author">
+                    <div class="builder-logo"></div>
+                    <div>
+                        <strong>Alex Chen</strong><br>
+                        <span style="color: #888;">Founder of TechCompany</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="builder-card">
+                <p>"This language offers a best-in-class developer experience. It allowed us to build and test our platform significantly faster than expected, meaning our product is likely to get to market ahead of schedule."</p>
+                <div class="author">
+                    <div class="builder-logo"></div>
+                    <div><strong>StartupName</strong></div>
+                </div>
+            </div>
+
+            <div class="builder-card">
+                <p>"We take full advantage of the novelties of this technology. The object model allows us to focus on a safety-first design when developing our products. We leverage advanced transactions to power all of our services, allowing us to abstract complex strategies into one simple-to-execute transaction."</p>
+                <div class="author">
+                    <div class="builder-logo"></div>
+                    <div><strong>CompanyName</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="resources-section" id="resources">
+        <div class="section-header">
+            <h2>Resource center</h2>
+        </div>
+
+        <div class="resources">
+            <a href="#" class="resource-link">
+                <h3>Documentation</h3>
+            </a>
+            <a href="#" class="resource-link">
+                <h3>Code Examples</h3>
+            </a>
+            <a href="#" class="resource-link">
+                <h3>Getting Started</h3>
+            </a>
+            <a href="#" class="resource-link">
+                <h3>Learn by Example</h3>
+            </a>
+            <a href="#" class="resource-link">
+                <h3>Standards</h3>
+            </a>
+            <a href="#" class="resource-link">
+                <h3>The Guide</h3>
+            </a>
+            <a href="#" class="resource-link">
+                <h3>Community Resources</h3>
+            </a>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to start building?</h2>
+        <p>Write safe smart contracts with our powerful language.</p>
+        <a href="#" class="cta-btn">Go to docs</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <a href="#">Technology Stack</a>
+                <a href="#">Programming Language</a>
+                <a href="#">Authentication</a>
+                <a href="#">Security</a>
+                <a href="#">Performance</a>
+            </div>
+            <div class="footer-section">
+                <h4>Solutions</h4>
+                <a href="#">Enterprise</a>
+                <a href="#">DeFi</a>
+                <a href="#">AI/ML</a>
+                <a href="#">Gaming</a>
+            </div>
+            <div class="footer-section">
+                <h4>Developers</h4>
+                <a href="#">Developer hub</a>
+                <a href="#">Getting started</a>
+                <a href="#">Documentation</a>
+                <a href="#">Guides</a>
+            </div>
+            <div class="footer-section">
+                <h4>Community</h4>
+                <a href="#">Events</a>
+                <a href="#">Meetups</a>
+                <a href="#">Community Hub</a>
+                <a href="#">Forums</a>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#">Launch Guide</a>
+                <a href="#">FAQ</a>
+                <a href="#">Blog</a>
+                <a href="#">Press</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            ©2026 Copyright Your Company. All rights reserved
+        </div>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
